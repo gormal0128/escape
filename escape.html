@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마법의 성 방탈출!</title>
+    <style>
+        body {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        #game-container {
+            background-color: #34495e;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        h1 {
+            color: #f1c40f;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .room {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+        .question {
+            font-size: 20px;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        input[type="text"] {
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 5px;
+            border: none;
+            width: 60%;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #c0392b;
+        }
+        .feedback {
+            color: #e74c3c;
+            font-weight: bold;
+            height: 25px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <h1>🏰 마법의 성 방탈출 🏰</h1>
+        
+        <div id="room-0" class="room active">
+            <p class="question">앗! 마법사 멀린의 장난으로 성에 갇혀버렸어!<br>10개의 방을 지나면서 문제를 모두 맞춰야 밖으로 나갈 수 있어.<br>준비가 되었다면 모험을 시작해볼까?</p>
+            <button onclick="nextRoom(0)">모험 시작하기</button>
+        </div>
+
+        <div id="room-1" class="room">
+            <h2>첫 번째 방 : 마법 물약 섞기</h2>
+            <p class="question">빨간 마법 물약 350ml와 파란 마법 물약 480ml를 하나의 큰 병에 모두 부었어.<br>이 마법 물약은 총 몇 ml일까?<br>(숫자만 적어줘)</p>
+            <input type="text" id="ans-1" placeholder="예: 100">
+            <div class="feedback" id="feed-1"></div>
+            <button onclick="checkAnswer(1, ['830'])">정답 확인</button>
+        </div>
+
+        <div id="room-2" class="room">
+            <h2>두 번째 방 : 기사들의 방패</h2>
+            <p class="question">성을 지키는 기사가 8명 있어. <br>각 기사들은 보물창고에서 방패를 12개씩 꺼내갔어.<br>기사들이 가져간 방패는 모두 몇 개일까?</p>
+            <input type="text" id="ans-2" placeholder="숫자만 입력">
+            <div class="feedback" id="feed-2"></div>
+            <button onclick="checkAnswer(2, ['96'])">정답 확인</button>
+        </div>
+
+        <div id="room-3" class="room">
+            <h2>세 번째 방 : 요정의 금화</h2>
+            <p class="question">상자에 반짝이는 금화 72개가 들어있어.<br>이 금화를 9명의 꼬마 요정에게 똑같이 나누어주려고 해.<br>한 명의 요정은 금화를 몇 개씩 받을 수 있을까?</p>
+            <input type="text" id="ans-3" placeholder="숫자만 입력">
+            <div class="feedback" id="feed-3"></div>
+            <button onclick="checkAnswer(3, ['8'])">정답 확인</button>
+        </div>
+
+        <div id="room-4" class="room">
+            <h2>네 번째 방 : 스핑크스의 수수께끼</h2>
+            <p class="question">나는 목도 없고, 팔다리도 없지만 '모자'는 쓸 수 있어.<br>비 오는 날 숲속에 가면 나를 많이 볼 수 있지. <br>나는 무엇일까? (두 글자)</p>
+            <input type="text" id="ans-4" placeholder="단어 입력">
+            <div class="feedback" id="feed-4"></div>
+            <button onclick="checkAnswer(4, ['버섯'])">정답 확인</button>
+        </div>
+
+        <div id="room-5" class="room">
+            <h2>다섯 번째 방 : 마법진의 모양</h2>
+            <p class="question">바닥에 마법진이 그려져 있어!<br>이 마법진은 '각이 3개'고, '선분(변)이 3개'로 둘러싸인 도형이야.<br>이 도형의 이름은 무엇일까? (세 글자)</p>
+            <input type="text" id="ans-5" placeholder="단어 입력">
+            <div class="feedback" id="feed-5"></div>
+            <button onclick="checkAnswer(5, ['삼각형'])">정답 확인</button>
+        </div>
+
+        <div id="room-6" class="room">
+            <h2>여섯 번째 방 : 배고픈 괴물</h2>
+            <p class="question">배고픈 괴물이 나타났다! 괴물에게 줄 커다란 피자 1판을 똑같은 크기로 8조각 내었어.<br>그중에서 3조각을 괴물에게 주었다면, <br>남은 피자는 전체의 8분의 몇일까? (분자 숫자만 적어줘)</p>
+            <input type="text" id="ans-6" placeholder="숫자만 입력">
+            <div class="feedback" id="feed-6"></div>
+            <button onclick="checkAnswer(6, ['5'])">정답 확인</button>
+        </div>
+
+        <div id="room-7" class="room">
+            <h2>일곱 번째 방 : 시간의 방</h2>
+            <p class="question">현재 시간은 오후 2시 15분이야.<br>마법의 문이 열리려면 정확히 '2시간 30분'이 지나야 해.<br>문이 열리는 시간은 몇 시 몇 분일까?<br>(숫자만 띄어쓰기 없이 적어줘. 예: 3시 10분 -> 310)</p>
+            <input type="text" id="ans-7" placeholder="예: 445">
+            <div class="feedback" id="feed-7"></div>
+            <button onclick="checkAnswer(7, ['445'])">정답 확인</button>
+        </div>
+
+        <div id="room-8" class="room">
+            <h2>여덟 번째 방 : 잃어버린 숫자</h2>
+            <p class="question">벽에 이상한 숫자들이 적혀 있어.<br><strong>100 ➔ 90 ➔ 80 ➔ 70 ➔ ?</strong><br>물음표에 들어갈 알맞은 숫자는 무엇일까?</p>
+            <input type="text" id="ans-8" placeholder="숫자만 입력">
+            <div class="feedback" id="feed-8"></div>
+            <button onclick="checkAnswer(8, ['60'])">정답 확인</button>
+        </div>
+
+        <div id="room-9" class="room">
+            <h2>아홉 번째 방 : 무게를 재라!</h2>
+            <p class="question">왼쪽 저울에는 1kg 200g짜리 마법 돌이 있고,<br>오른쪽 저울에는 800g짜리 깃털 더미가 있어.<br>두 무게의 차이는 몇 g(그램)일까? (숫자만 적어줘)</p>
+            <input type="text" id="ans-9" placeholder="예: 100">
+            <div class="feedback" id="feed-9"></div>
+            <button onclick="checkAnswer(9, ['400'])">정답 확인</button>
+        </div>
+
+        <div id="room-10" class="room">
+            <h2>마지막 방 : 최종 비밀번호</h2>
+            <p class="question">드디어 마지막 문이야! 자물쇠의 4자리 비밀번호를 알아내야 해.<br>힌트: '천의 자리는 5, 백의 자리는 0, 십의 자리는 3, 일의 자리는 7'이야.<br>비밀번호는 무엇일까?</p>
+            <input type="text" id="ans-10" placeholder="4자리 숫자 입력">
+            <div class="feedback" id="feed-10"></div>
+            <button onclick="checkAnswer(10, ['5037'])">정답 확인</button>
+        </div>
+
+        <div id="room-11" class="room">
+            <h1 style="color: #2ecc71;">🎉 탈출 성공! 🎉</h1>
+            <p class="question">대단해! 10개의 어려운 문제를 모두 풀고<br>무사히 마법의 성에서 빠져나왔어!<br>넌 정말 훌륭한 4학년이야!</p>
+        </div>
+
+    </div>
+
+    <script>
+        // 다음 방으로 넘어가는 함수
+        function nextRoom(currentRoom) {
+            document.getElementById('room-' + currentRoom).classList.remove('active');
+            document.getElementById('room-' + (currentRoom + 1)).classList.add('active');
+        }
+
+        // 정답을 확인하는 함수
+        function checkAnswer(roomNum, correctAnswers) {
+            let userAnswer = document.getElementById('ans-' + roomNum).value.replace(/ /g, ""); // 공백 제거
+            let feedback = document.getElementById('feed-' + roomNum);
+
+            if (correctAnswers.includes(userAnswer)) {
+                feedback.style.color = "#2ecc71";
+                feedback.innerText = "정답입니다! 다음 방으로 이동합니다.";
+                setTimeout(function() {
+                    nextRoom(roomNum);
+                }, 1000); // 1초 뒤에 다음 방으로 이동
+            } else {
+                feedback.style.color = "#e74c3c";
+                feedback.innerText = "틀렸습니다. 다시 한번 잘 생각해 보세요!";
+            }
+        }
+    </script>
+</body>
+</html>
